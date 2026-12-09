@@ -1,0 +1,15 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+pandas==2.2.3
+numpy==2.2.1
+scikit-learn==1.6.0
+joblib==1.4.2
+# streamlit 1.56.0 is the NEWEST version that actually runs alongside
+# fastapi 0.115.6 (which needs starlette<0.42, so starlette 0.41.x):
+# 1.57.0+ are starlette-based and their code imports
+# DEFAULT_EXCLUDED_CONTENT_TYPES, which starlette 0.41.x does not have
+# (1.60.0's metadata claims starlette>=0.40 is enough - verified false
+# by a real import on 18 Nov 2026). 1.56.0 is Tornado-based and does not
+# depend on starlette at all, so there is no conflict.
+streamlit==1.56.0

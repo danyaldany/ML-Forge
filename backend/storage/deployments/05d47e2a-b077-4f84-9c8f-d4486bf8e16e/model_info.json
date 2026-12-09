@@ -1,0 +1,40 @@
+{
+  "model": "random_forest",
+  "version": "v1",
+  "stage": "registered",
+  "task": "classification",
+  "target_column": "Churn",
+  "features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "dropped_columns": [],
+  "label_classes": null,
+  "dataset": "WA_Fn-UseC_-Telco-Customer-Churn_fixed.csv",
+  "experiment_id": "3738fcc5-7732-4769-bdb1-eea9d7f306c5",
+  "metrics": {
+    "accuracy": 0.7722419928825622,
+    "precision": 0.7688373097488029,
+    "recall": 0.7722419928825622,
+    "f1": 0.7704021463521368,
+    "roc_auc": 0.8075706002977027
+  },
+  "generated_by": "MLForge AI Phase 10"
+}

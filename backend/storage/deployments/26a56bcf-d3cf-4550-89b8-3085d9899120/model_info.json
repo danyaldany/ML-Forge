@@ -1,0 +1,40 @@
+{
+  "model": "logistic_regression",
+  "version": "v1",
+  "stage": "registered",
+  "task": "classification",
+  "target_column": "Churn",
+  "features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "dropped_columns": [],
+  "label_classes": null,
+  "dataset": "WA_Fn-UseC_-Telco-Customer-Churn_fixed.csv",
+  "experiment_id": "2bea3be9-115c-4ee9-8356-abad1dc46576",
+  "metrics": {
+    "accuracy": 0.802846975088968,
+    "precision": 0.7930083156321168,
+    "recall": 0.802846975088968,
+    "f1": 0.7950090244001073,
+    "roc_auc": 0.8402541402533595
+  },
+  "generated_by": "MLForge AI Phase 10"
+}

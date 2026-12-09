@@ -1,0 +1,47 @@
+# MLForge AI — backend (Phase 1 pinned skeleton; install in Phase 3/6 venv)
+# Core API
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-multipart==0.0.20
+# DB
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.1
+# Jobs / cache / tracking (optional services)
+celery==5.4.0
+redis==5.2.1
+mlflow==2.18.0
+# ML — CPU only, no GPU
+pandas==2.2.3
+numpy==2.2.1
+scikit-learn==1.6.0
+scipy==1.14.1
+joblib==1.4.2
+openpyxl==3.1.5
+# XGBoost / SHAP / SMOTE — installed Nov 2026 (smart features). The code
+# still works without them (guarded imports), but the venv ships with them.
+# xgboost 3.0.2 (not 2.1.3): 2.1.3 breaks sklearn 1.6 cross_val_score
+# (__sklearn_tags__ AttributeError); 3.0.2 works. Note: on Linux, pip also
+# pulls the ~336 MB nvidia-nccl-cu12 wheel as an xgboost dependency
+# (unused on CPU-only runs); on Windows the wheel has no such dependency.
+xgboost==3.0.2
+shap==0.46.0
+imbalanced-learn==0.13.0
+# Agents / LLM (configurable, optional)
+langgraph==0.2.62
+langchain==0.3.14
+langchain-openai==0.3.1
+langchain-google-genai==2.0.6
+# Utils
+python-dotenv==1.0.1
+structlog==24.4.0
+httpx==0.28.1
+# PDF reports (setup features, Nov 2026) — fpdf2 is small and pure-Python.
+fpdf2==2.9.0
+# Tests
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.28.1
+pypdf==7.1.1

@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- MLForge design system v3 (18 Nov 2026 colour system) ----
+   Rich, professional dark theme: deep navy-tinted surfaces instead of pure
+   black, plus a curated semantic palette — one colour per meaning, used
+   consistently everywhere so the user learns what each colour means:
+   blue = primary/brand/projects · sky = datasets · cyan = EDA ·
+   teal = AutoML/training · emerald = success/registry/deploy ·
+   violet = AI assistant · amber = warning/pending/experiments ·
+   rose = danger/delete. Light theme uses the same hues with soft
+   pastel chips. */
+:root {
+  color-scheme: dark;
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+  --accent-soft: #dbeafe;
+  --accent-text: #60a5fa;
+  --focus-ring: 0 0 0 3px rgb(59 130 246 / 0.45);
+  --radius-card: 1rem;
+  --shadow-card-dark: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.3);
+  --shadow-card-light: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px rgb(0 0 0 / 0.06);
+  --shadow-btn: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(37 99 235 / 0.35);
+  /* Navy-tinted dark surfaces — rich, not pure black. */
+  --bg: #0a0f1e;
+  --surface: #101a2e;
+  --surface-2: #0d1526;
+  --chrome: #0c1424;
+  --border: rgb(148 163 184 / 0.14);
+}
+.light {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --chrome: #ffffff;
+  --border: #e6e6e9;
+}
+
+/* ---- Tone helpers: one class sets the accent, text and chip tint.
+   Pair with .chip (icon chip), .tone-text (coloured text/icon) or
+   .stat-card (top accent bar + coloured number). ---- */
+.tone-blue { --tone: #2563eb; --tone-text: #93c5fd; --tone-bg: rgb(59 130 246 / 0.14); }
+.tone-sky { --tone: #0284c7; --tone-text: #7dd3fc; --tone-bg: rgb(2 132 199 / 0.16); }
+.tone-cyan { --tone: #0891b2; --tone-text: #67e8f9; --tone-bg: rgb(8 145 178 / 0.16); }
+.tone-teal { --tone: #0d9488; --tone-text: #5eead4; --tone-bg: rgb(13 148 136 / 0.16); }
+.tone-emerald { --tone: #059669; --tone-text: #6ee7b7; --tone-bg: rgb(5 150 105 / 0.16); }
+.tone-violet { --tone: #7c3aed; --tone-text: #c4b5fd; --tone-bg: rgb(124 58 237 / 0.18); }
+.tone-amber { --tone: #d97706; --tone-text: #fcd34d; --tone-bg: rgb(217 119 6 / 0.16); }
+.tone-rose { --tone: #e11d48; --tone-text: #fda4af; --tone-bg: rgb(225 29 72 / 0.16); }
+.tone-neutral { --tone: #71717a; --tone-text: #d4d4d8; --tone-bg: rgb(113 113 122 / 0.18); }
+.light .tone-blue { --tone-text: #1d4ed8; --tone-bg: #dbeafe; }
+.light .tone-sky { --tone-text: #0369a1; --tone-bg: #e0f2fe; }
+.light .tone-cyan { --tone-text: #0e7490; --tone-bg: #cffafe; }
+.light .tone-teal { --tone-text: #0f766e; --tone-bg: #ccfbf1; }
+.light .tone-emerald { --tone-text: #047857; --tone-bg: #d1fae5; }
+.light .tone-violet { --tone-text: #6d28d9; --tone-bg: #ede9fe; }
+.light .tone-amber { --tone-text: #b45309; --tone-bg: #fef3c7; }
+.light .tone-rose { --tone-text: #be123c; --tone-bg: #ffe4e6; }
+.light .tone-neutral { --tone-text: #52525b; --tone-bg: #e4e4e7; }
+
+/* Coloured icon chip (rounded tinted square behind an icon). */
+.chip { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 0.75rem; padding: 0.5rem; background: var(--tone-bg); color: var(--tone-text); }
+.chip-sm { padding: 0.375rem; border-radius: 0.625rem; }
+/* Coloured text/icon in the current tone. */
+.tone-text { color: var(--tone-text); }
+/* App chrome (sidebar / top nav / stepper) — navy in dark, white in light. */
+.chrome { background: var(--chrome); }
+
+body { @apply text-zinc-100 antialiased; background: var(--bg); font-feature-settings: "cv11", "ss01"; }
+.light body { @apply text-zinc-900; background: var(--bg); }
+::selection { background: rgb(59 130 246 / 0.35); }
+h1, h2, h3 { letter-spacing: -0.02em; }
+
+/* Focus-visible ring on EVERY interactive element */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 0.5rem; }
+
+/* Thin scrollbars that match the theme */
+* { scrollbar-width: thin; scrollbar-color: #3f3f46 transparent; }
+.light * { scrollbar-color: #d4d4d8 transparent; }
+
+/* ---- Shared surfaces ---- */
+.card {
+  @apply rounded-2xl border p-5 md:p-6;
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card-dark);
+}
+.light .card { background: #ffffff; border-color: #e6e6e9; box-shadow: var(--shadow-card-light); }
+.card-hover { transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; }
+.card-hover:hover { border-color: rgb(59 130 246 / 0.55); transform: translateY(-2px); box-shadow: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px rgb(0 0 0 / 0.35); }
+.light .card-hover:hover { box-shadow: 0 2px 4px rgb(0 0 0 / 0.06), 0 12px 28px rgb(0 0 0 / 0.09); }
+
+/* ---- Stat cards: coloured top accent bar + coloured number per tone.
+   Usage: class="card card-hover stat-card tone-sky". ---- */
+.stat-card { position: relative; overflow: hidden; }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--tone); }
+.stat-card:hover { border-color: var(--tone); }
+
+/* ---- Buttons: hover lift + glow, press scale, clear disabled, spinner ---- */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white;
+  background: var(--accent);
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.18s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 22px rgb(59 130 246 / 0.5); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+.btn:disabled { @apply cursor-not-allowed; opacity: 0.45; box-shadow: none; transform: none; }
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium;
+  border-color: rgb(255 255 255 / 0.12);
+  color: #e4e4e7;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+.btn-ghost:hover:not(:disabled) { @apply bg-zinc-800; border-color: rgb(255 255 255 / 0.2); transform: translateY(-1px); }
+.btn-ghost:active:not(:disabled) { transform: scale(0.97); }
+.btn-ghost:disabled { @apply cursor-not-allowed; opacity: 0.45; transform: none; }
+.light .btn-ghost { border-color: #d4d4d8; color: #27272a; }
+.light .btn-ghost:hover:not(:disabled) { @apply bg-zinc-100; }
+.btn-ghost-sm { @apply px-3 py-1.5 text-xs; }
+
+/* Danger button (delete confirm) + icon-only delete button */
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white;
+  background: #dc2626;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(220 38 38 / 0.35);
+  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.18s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+.btn-danger:hover:not(:disabled) { background: #ef4444; transform: translateY(-1px); box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 22px rgb(239 68 68 / 0.5); }
+.btn-danger:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+.btn-danger:disabled { @apply cursor-not-allowed; opacity: 0.45; box-shadow: none; transform: none; }
+.btn-danger-sm { @apply px-3 py-1.5 text-xs; }
+.btn-icon {
+  @apply inline-flex shrink-0 items-center justify-center rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-red-500/10 hover:text-red-400 focus-visible:outline-none;
+}
+.light .btn-icon { color: #71717a; }
+.light .btn-icon:hover { background: rgb(239 68 68 / 0.08); color: #dc2626; }
+
+/* Loading spinner (inline, inside buttons) */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 14px; height: 14px; flex: none; border-radius: 9999px;
+  border: 2px solid rgb(255 255 255 / 0.35); border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+.spinner-dark { border-color: rgb(0 0 0 / 0.2); border-top-color: #2563eb; }
+
+/* ---- Form controls ---- */
+.input {
+  @apply w-full rounded-xl border px-3 py-2 text-sm outline-none;
+  background: var(--surface-2);
+  border-color: rgb(255 255 255 / 0.12);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.input:hover:not(:disabled) { border-color: rgb(255 255 255 / 0.22); }
+.input:focus { border-color: var(--accent-hover); box-shadow: var(--focus-ring); }
+.input:disabled { @apply cursor-not-allowed; opacity: 0.5; }
+.input::placeholder { color: #71717a; }
+.light .input { background: #ffffff; border-color: #d4d4d8; }
+.light .input:hover:not(:disabled) { border-color: #a1a1aa; }
+select.input { @apply cursor-pointer; }
+.label { @apply mb-1.5 block text-sm font-medium text-zinc-200; }
+.light .label { color: #3f3f46; }
+.helper { @apply mt-1.5 text-xs leading-relaxed; color: #71717a; }
+.light .helper { color: #71717a; }
+.error-text { @apply mt-1.5 text-sm font-medium text-red-400; }
+.light .error-text { color: #dc2626; }
+.field { @apply flex min-w-0 flex-col; }
+
+/* ---- Status badges (one colour per meaning, everywhere) ---- */
+.badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+.badge-success { background: rgb(16 185 129 / 0.15); color: #6ee7b7; }
+.badge-warning { background: rgb(245 158 11 / 0.15); color: #fcd34d; }
+.badge-error { background: rgb(239 68 68 / 0.15); color: #fca5a5; }
+.badge-info { background: rgb(59 130 246 / 0.18); color: #93c5fd; }
+.badge-neutral { background: rgb(113 113 122 / 0.18); color: #d4d4d8; }
+.light .badge-success { background: #d1fae5; color: #047857; }
+.light .badge-warning { background: #fef3c7; color: #b45309; }
+.light .badge-error { background: #fee2e2; color: #b91c1c; }
+.light .badge-info { background: #dbeafe; color: #1d4ed8; }
+.light .badge-neutral { background: #e4e4e7; color: #52525b; }
+
+/* ---- Alert callouts ---- */
+.alert { @apply rounded-xl border p-3 text-sm leading-relaxed; }
+.alert-amber { border-color: rgb(245 158 11 / 0.35); background: rgb(245 158 11 / 0.08); color: #fde68a; }
+.alert-red { border-color: rgb(239 68 68 / 0.35); background: rgb(239 68 68 / 0.08); color: #fecaca; }
+.alert-emerald { border-color: rgb(16 185 129 / 0.35); background: rgb(16 185 129 / 0.08); color: #a7f3d0; }
+.alert-info { border-color: rgb(59 130 246 / 0.35); background: rgb(59 130 246 / 0.08); color: #bfdbfe; }
+.alert-title { @apply font-semibold; }
+.light .alert-amber { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+.light .alert-red { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+.light .alert-emerald { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+.light .alert-info { border-color: #93c5fd; background: #eff6ff; color: #1e40af; }
+
+/* ---- Tables ---- */
+.table { @apply w-full text-sm; border-collapse: separate; border-spacing: 0; }
+.table thead th {
+  @apply sticky top-0 z-10 px-3 py-2.5 text-left font-semibold;
+  background: var(--surface); color: #a1a1aa; border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+.light .table thead th { background: #ffffff; color: #52525b; border-bottom-color: #e4e4e7; }
+.table tbody td { @apply px-3 py-2.5 align-top; border-bottom: 1px solid rgb(255 255 255 / 0.05); }
+.light .table tbody td { border-bottom-color: #f4f4f5; }
+.table tbody tr { transition: background-color 0.12s ease; }
+.table tbody tr:hover { background: rgb(255 255 255 / 0.04); }
+.light .table tbody tr:hover { background: rgb(0 0 0 / 0.03); }
+
+/* ---- Skeleton shimmer ---- */
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton {
+  @apply rounded-lg;
+  background: linear-gradient(90deg, #16223a 25%, #1e2d4a 50%, #16223a 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+.light .skeleton {
+  background: linear-gradient(90deg, #e9e9ec 25%, #f4f4f5 50%, #e9e9ec 75%);
+  background-size: 800px 100%;
+}
+
+/* ---- Metric chips ---- */
+.metric { @apply rounded-xl border px-3 py-2; background: rgb(255 255 255 / 0.03); border-color: rgb(255 255 255 / 0.08); }
+.light .metric { background: #fafafa; border-color: #e4e4e7; }
+.metric-value { @apply text-lg font-bold leading-tight tabular-nums; }
+.metric-label { @apply text-xs; color: #71717a; }
+
+/* ---- Light-mode overrides for hardcoded dark utilities used in pages ---- */
+.light .text-zinc-100 { color: #18181b; }
+.light .text-zinc-200 { color: #3f3f46; }
+.light .text-zinc-300 { color: #3f3f46; }
+.light .text-zinc-400 { color: #52525b; }
+.light .text-zinc-500 { color: #71717a; }
+.light .border-zinc-800 { border-color: #e4e4e7; }
+.light .border-zinc-700 { border-color: #d4d4d8; }
+.light .bg-zinc-950 { background-color: #ffffff; }
+.light .bg-zinc-950\/80 { background-color: rgb(255 255 255 / 0.85); }
+.light .bg-zinc-950\/40 { background-color: #f4f4f5; }
+.light .bg-zinc-900 { background-color: #f4f4f5; }
+.light .bg-zinc-900\/50 { background-color: rgb(244 244 245 / 0.7); }
+.light .bg-zinc-800 { background-color: #e4e4e7; }
+.light .bg-zinc-800\/60 { background-color: rgb(228 228 231 / 0.6); }
+.light .bg-blue-600\/20 { background-color: #dbeafe; }
+.light .bg-blue-600\/30 { background-color: #bfdbfe; }
+.light .bg-amber-500\/10 { background-color: #fef3c7; }
+.light .bg-amber-950\/40 { background-color: #fef3c7; }
+.light .bg-red-950\/40 { background-color: #fee2e2; }
+.light .border-amber-900 { border-color: #fcd34d; }
+.light .border-red-900 { border-color: #fca5a5; }
+.light .border-amber-500\/50 { border-color: #fbbf24; }
+.light .text-amber-300, .light .text-amber-200 { color: #92400e; }
+.light .text-red-300, .light .text-red-200 { color: #b91c1c; }
+.light .text-emerald-300 { color: #047857; }
+.light .text-sky-300 { color: #0369a1; }
+.light .text-sky-400 { color: #0284c7; }
+.light .text-violet-300 { color: #6d28d9; }
+.light .text-violet-400 { color: #7c3aed; }
+.light .text-teal-300 { color: #0f766e; }
+.light .text-amber-400 { color: #b45309; }
+.light .text-green-400 { color: #15803d; }
+.light .text-blue-400 { color: #1d4ed8; }
+.light .text-blue-300 { color: #1d4ed8; }
+.light .hover\:bg-zinc-800:hover { background-color: #f4f4f5; }
+.light pre { color: #27272a; }

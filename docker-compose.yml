@@ -1,0 +1,102 @@
+# MLForge AI — one-command setup.
+#   docker compose up --build
+# Backend on http://localhost:8000, frontend on http://localhost:3000.
+# No profiles needed for the default stack: backend + frontend run on
+# SQLite (no Postgres/Redis/MLflow required). The heavy services are
+# optional — add --profile full only if you want Postgres + Redis + MLflow.
+#
+# Gemini key (optional): put GEMINI_API_KEY=... in a .env file next to this
+# file (copy .env.example first) — compose reads it for ${GEMINI_API_KEY}.
+# Core ML works without a key; only the AI Workspace assistant needs it.
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../docker/Dockerfile.backend
+    environment:
+      # SQLite inside the persisted ./storage volume — no Postgres needed.
+      - DATABASE_URL=sqlite:////app/storage/mlforge.db
+      - STORAGE_PATH=/app/storage
+      - APP_ENV=${APP_ENV:-production}
+      - LLM_PROVIDER=${LLM_PROVIDER:-gemini}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000}
+      - FRONTEND_URL=http://localhost:3000
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      # Persisted: datasets, the SQLite DB, models and reports survive
+      # `docker compose down`. Delete ./storage to start completely fresh.
+      - ./storage:/app/storage
+      - ./data:/app/data
+    healthcheck:
+      # python:3.12-slim has no curl — use the stdlib instead.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/Dockerfile.frontend
+      args:
+        # NEXT_PUBLIC_API_URL is inlined into the frontend at BUILD time —
+        # it must be passed here, not only as runtime environment.
+        # Default http://localhost:8000 works for local Docker Desktop.
+        # For a remote host, rebuild with e.g.:
+        #   NEXT_PUBLIC_API_URL=http://192.168.1.10:8000 docker compose up --build
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ---- Optional (only with --profile full) ---------------------------------
+  # Postgres + Redis + MLflow are NOT needed for the default stack (SQLite
+  # + local files). They exist for users who want the full production-like
+  # setup. Note: switching the backend to Postgres means setting
+  # DATABASE_URL=postgresql://... — the default SQLite setup is the
+  # recommended one for a single machine.
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mlforge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-mlforge}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    profiles: ["full"]
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    profiles: ["full"]
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.14.0
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --default-artifact-root /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflowdata:/mlflow
+    profiles: ["full"]
+
+volumes:
+  pgdata:
+  mlflowdata:

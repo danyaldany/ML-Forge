@@ -1,0 +1,7 @@
+.venv
+__pycache__
+*.pyc
+storage
+test-phase3.db
+.env
+.pytest_cache

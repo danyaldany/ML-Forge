@@ -1,0 +1,31 @@
+# MLForge AI — backend image (FastAPI + ML engine)
+# Built by docker-compose.yml: context ./backend, dockerfile ../docker/Dockerfile.backend
+# Run: docker compose --profile full up --build   (backend on port 8000)
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# System deps kept minimal (CPU-only; no GPU, no build tools needed for the pinned wheels).
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DATABASE_URL=sqlite:////app/storage/mlforge.db \
+    STORAGE_PATH=/app/storage
+
+# NOTE on image size: requirements include xgboost (which pulls a ~336 MB
+# nvidia-nccl-cu12 wheel on Linux, unused on CPU-only runs), shap,
+# imbalanced-learn and mlflow — expect the first build to download
+# several GB and take a few minutes. Later builds are cached.
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+# Storage + sample data are mounted by docker-compose.yml:
+#   ./storage:/app/storage  and  ./data:/app/data
+# DATABASE_URL defaults (compose) to sqlite:////app/storage/mlforge.db
+RUN mkdir -p /app/storage /app/data
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
